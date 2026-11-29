@@ -83,6 +83,10 @@ jobs:
         with:
           workspaces: src-tauri
           key: ${{ matrix.target }}
+          # A cache saved by a tag run is scoped to that tag: no later tag or
+          # branch can restore it, so each release left ~1.9 GB of dead cache.
+          # Tag runs still restore (from main, when a dispatch there seeded it).
+          save-if: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
       - name: Install frontend deps
         run: pnpm install --frozen-lockfile
@@ -191,6 +195,9 @@ jobs:
             src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe
             src-tauri/target/${{ matrix.target }}/release/bundle/nsis/*-setup.exe.sig
           if-no-files-found: ignore
+          # Smoke-test builds only; releases ship from the tag run's release
+          # assets. Without this they sit for the repo default (90 days).
+          retention-days: 7
 
   # The gh-pages update channel (latest.json) is published by
   # publish-update-channel.yml when the release is published, not here: a draft's
