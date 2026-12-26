@@ -182,6 +182,7 @@ pub fn run() {
             commands::workspaces::sweep_workspace_images,
             commands::stickers::list_stickers,
             commands::system::platform_info,
+            commands::system::update_target_override,
             commands::permissions::has_screen_recording_permission,
             commands::permissions::probe_capture_command,
             commands::permissions::request_screen_recording_permission,

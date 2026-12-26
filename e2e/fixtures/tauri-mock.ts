@@ -79,6 +79,7 @@ export const defaultHandlers: InvokeHandlers = {
 
   // tauri-plugin-updater
   "plugin:updater|check": () => null,
+  update_target_override: () => null,
 
   // @tauri-apps/api/app — the Settings sidebar shows the running version.
   "plugin:app|version": () => "0.13.0",

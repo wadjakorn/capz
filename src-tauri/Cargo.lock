@@ -125,6 +125,7 @@ dependencies = [
  "core-foundation-sys",
  "image",
  "imageproc",
+ "libc",
  "log",
  "objc2",
  "objc2-app-kit",
@@ -2947,9 +2948,9 @@ dependencies = [
 
 [[package]]
 name = "libc"
-version = "0.2.186"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libdbus-sys"

@@ -12,6 +12,22 @@ export type UpdateCheckResult =
   | { kind: "error"; error: string };
 
 /**
+ * "darwin-aarch64" when this is the Intel build running under Rosetta, so its
+ * next update moves it to the Apple silicon build (macOS 28 drops Rosetta).
+ * Otherwise undefined: the updater picks the running build's own target. A
+ * failure here must never block updating.
+ */
+async function updateTargetOverride(): Promise<string | undefined> {
+  try {
+    const { invoke } = await import("@tauri-apps/api/core");
+    return (await invoke<string | null>("update_target_override")) ?? undefined;
+  } catch (e) {
+    console.warn("update_target_override failed", e);
+    return undefined;
+  }
+}
+
+/**
  * Wraps tauri-plugin-updater. Returns a uniform result so callers can drive
  * Sonner toasts / native dialogs without leaking plugin types into the UI.
  */
@@ -24,7 +40,8 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
     // "Share anonymous install ID". Version/target/arch ride on the endpoint
     // URL template configured in tauri.conf.json.
     const headers = await installIdHeaders();
-    const update = await check(headers ? { headers } : undefined);
+    const target = await updateTargetOverride();
+    const update = await check({ ...(headers && { headers }), ...(target && { target }) });
     await useSettings.getState().update("updates", { lastCheckedAt: now });
     if (!update?.available) {
       setUpdateStatus({ state: "ok", at: now });
