@@ -1,6 +1,23 @@
 import { test, expect } from "../fixtures/test";
 import { installTauriMock, getInvokeCalls } from "../fixtures/tauri-mock";
 
+test("first launch: the editor picks up onboarding requested before it loaded", async ({ page }) => {
+  // Rust opens the window and asks for onboarding before the page can listen,
+  // so no event ever arrives; the page has to collect the request itself.
+  await installTauriMock(page, { handlers: { take_pending_onboarding: () => true } });
+  await page.goto("/editor");
+  await expect(page.getByRole("heading", { name: /welcome to capz/i })).toBeVisible();
+});
+
+test("later launches open straight into the editor", async ({ page }) => {
+  await installTauriMock(page);
+  await page.goto("/editor");
+  await expect
+    .poll(async () => (await getInvokeCalls(page)).some((c) => c.cmd === "take_pending_onboarding"))
+    .toBe(true);
+  await expect(page.getByRole("heading", { name: /welcome to capz/i })).toHaveCount(0);
+});
+
 test("onboarding shown after editor:show-onboarding event (simulated)", async ({ page }) => {
   await installTauriMock(page);
   await page.goto("/editor");

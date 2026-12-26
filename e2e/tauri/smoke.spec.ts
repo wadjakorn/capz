@@ -71,23 +71,12 @@ const checkedLang = (s: Session) =>
     `return document.querySelector('button[role="radio"][aria-checked="true"]')?.lang ?? null`,
   );
 
-/** Open onboarding the way Settings → "Re-run" does; it hosts the language
- *  picker. Retried because the event is lost until the page is listening. */
-async function openLanguagePicker(s: Session) {
-  await expect
-    .poll(async () => {
-      await s.invoke("show_onboarding_window");
-      return checkedLang(s);
-    })
-    .not.toBeNull();
-}
-
-test("first launch opens a rendered editor window", async ({ app }) => {
+test("first launch opens the editor window on onboarding", async ({ app }) => {
   const s = await app.launch();
   await expect.poll(() => s.url()).toContain("/editor");
   await expect.poll(() => s.title()).toMatch(/capz/i);
-  // Thai is the default language, so this also proves the UI hydrated.
-  await expect.poll(() => s.execute<string>(`return document.body.innerText`)).toContain("วางภาพ");
+  // Onboarding's language picker, on the default language.
+  await expect.poll(() => checkedLang(s)).toBe("th");
 });
 
 test("the webview reaches Rust commands over real IPC", async ({ app }) => {
@@ -99,13 +88,12 @@ test("the webview reaches Rust commands over real IPC", async ({ app }) => {
 
 test("a settings change survives a restart", async ({ app }) => {
   let s = await app.launch();
-  await openLanguagePicker(s);
-  expect(await checkedLang(s)).toBe("th");
+  await expect.poll(() => checkedLang(s)).toBe("th");
   await s.click('button[role="radio"][lang="en"]');
   await expect.poll(() => checkedLang(s)).toBe("en");
   await expect.poll(() => app.savedConfig()?.general?.language).toBe("en");
 
   s = await app.launch();
-  await openLanguagePicker(s);
+  // Onboarding was not finished, so it opens again, now in English.
   await expect.poll(() => checkedLang(s)).toBe("en");
 });

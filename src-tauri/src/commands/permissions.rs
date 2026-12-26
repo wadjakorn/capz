@@ -177,6 +177,13 @@ pub fn relaunch_app(app: AppHandle) {
     app.restart();
 }
 
+/// Whether onboarding was requested before the editor page could listen for
+/// `editor:show-onboarding`. True at most once per request.
+#[tauri::command]
+pub fn take_pending_onboarding(state: tauri::State<'_, crate::state::AppState>) -> bool {
+    state.take_pending_onboarding()
+}
+
 #[tauri::command]
 pub fn show_onboarding_window(app: AppHandle) -> Result<(), String> {
     crate::windows::show_onboarding(&app).map_err(|e| e.to_string())
