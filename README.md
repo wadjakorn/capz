@@ -76,6 +76,8 @@ Background updater polls `https://capz-api.banana3339.workers.dev/latest.json` â
 
 Updates install in place for both Homebrew and manual installs.
 
+If you run the Intel (`x64`) build on an Apple silicon Mac, the next update switches you to the Apple silicon build. macOS 28 [removes Rosetta](https://support.apple.com/102527) for apps like capz, so the Intel build will not open there; update before you upgrade macOS.
+
 ## Code signing policy
 
 This program uses free code signing provided by [SignPath.io](https://signpath.io), and a free code signing certificate by the [SignPath Foundation](https://signpath.org).

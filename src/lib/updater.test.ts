@@ -4,8 +4,10 @@ import { useUpdateStatus } from "./appVersion";
 const check = vi.fn();
 const ask = vi.fn();
 const relaunch = vi.fn();
+const invoke = vi.fn();
 
 vi.mock("@tauri-apps/plugin-updater", () => ({ check: (...a: unknown[]) => check(...a) }));
+vi.mock("@tauri-apps/api/core", () => ({ invoke: (...a: unknown[]) => invoke(...a) }));
 vi.mock("@tauri-apps/plugin-dialog", () => ({ ask: (...a: unknown[]) => ask(...a) }));
 vi.mock("@tauri-apps/plugin-process", () => ({ relaunch: () => relaunch() }));
 vi.mock("@/lib/installId", () => ({ installIdHeaders: async () => undefined }));
@@ -33,6 +35,8 @@ beforeEach(() => {
   check.mockReset();
   ask.mockReset();
   relaunch.mockReset();
+  invoke.mockReset();
+  invoke.mockResolvedValue(null);
   useUpdateStatus.setState({ state: "idle" }, true);
   settings.config.workspaces.enabled = false;
   settings.config.updates.skippedVersion = null;
@@ -43,6 +47,28 @@ beforeEach(() => {
   workspaces.commitActive.mockReset();
   workspaces.flushPersist.mockReset();
   workspaces.flushPersist.mockImplementation(async () => {});
+});
+
+describe("checkForUpdates picks which build to install", () => {
+  beforeEach(() => void check.mockResolvedValue(null));
+
+  it("leaves the target alone on a native build", async () => {
+    await checkForUpdates();
+    expect(check).toHaveBeenCalledWith({});
+  });
+
+  it("asks for the Apple silicon build under Rosetta", async () => {
+    invoke.mockResolvedValue("darwin-aarch64");
+    await checkForUpdates();
+    expect(invoke).toHaveBeenCalledWith("update_target_override");
+    expect(check).toHaveBeenCalledWith({ target: "darwin-aarch64" });
+  });
+
+  it("still checks when the lookup fails", async () => {
+    invoke.mockRejectedValue(new Error("no such command"));
+    expect((await checkForUpdates()).kind).toBe("none");
+    expect(check).toHaveBeenCalledWith({});
+  });
 });
 
 describe("checkForUpdates reports what the footer shows", () => {
