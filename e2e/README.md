@@ -9,7 +9,7 @@ Runs against `next dev` with `window.__TAURI_INTERNALS__` stubbed via [fixtures/
 ```bash
 pnpm test:e2e:web              # run all
 pnpm test:e2e:ui               # interactive Playwright UI mode
-pnpm exec playwright show-report e2e/playwright-report
+pnpm exec playwright show-report e2e/playwright-report/local   # or /web, /mobile from a CI artifact
 ```
 
 ## Mobile project
