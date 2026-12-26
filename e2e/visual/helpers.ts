@@ -44,6 +44,19 @@ export async function loadImage(page: Page, fill = "#3355ff", right?: string, st
     );
   }, { fill, right, stripe });
   await expect(page.locator("canvas").first()).toBeVisible();
+  await canvasSettled(page);
+}
+
+/** Wait out the reveal animation (WorkspaceSwapOverlay scales the canvas from
+ *  1.015): until it ends, boundingBox() and pointer coordinates are off. The
+ *  overlay keeps an animation on the canvas wrapper from hide through reveal. */
+async function canvasSettled(page: Page) {
+  await page.waitForFunction(() => {
+    let el: Element | null = document.querySelector("canvas");
+    if (!el) return false;
+    for (; el; el = el.parentElement) if (el.getAnimations().length > 0) return false;
+    return true;
+  });
 }
 
 export async function stageBox(page: Page) {

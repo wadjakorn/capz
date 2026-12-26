@@ -33,11 +33,13 @@ jobs:
         run: pnpm test:e2e:web
         env:
           CI: "1"
+          E2E_RUN: web
       - name: Run Playwright mobile suite
         if: ${{ !cancelled() && steps.playwright_install.outcome == 'success' }}
         run: pnpm test:e2e:mobile
         env:
           CI: "1"
+          E2E_RUN: mobile
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

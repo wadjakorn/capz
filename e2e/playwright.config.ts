@@ -10,6 +10,11 @@ const BASE_URL = `http://localhost:${PORT}`;
 const CHANNEL = process.env.PLAYWRIGHT_CHANNEL;
 const channelOverride = CHANNEL ? { channel: CHANNEL } : {};
 
+// Playwright empties its output folders at the start of every run, so suites run
+// back to back (CI: web, then mobile) need their own, or the second erases the
+// first one's traces and report.
+const RUN = process.env.E2E_RUN ?? "local";
+
 export default defineConfig({
   testDir: ".",
   fullyParallel: true,
@@ -18,9 +23,9 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: [
     ["list"],
-    ["html", { outputFolder: "playwright-report", open: "never" }],
+    ["html", { outputFolder: `playwright-report/${RUN}`, open: "never" }],
   ],
-  outputDir: "test-results",
+  outputDir: `test-results/${RUN}`,
   use: {
     baseURL: BASE_URL,
     trace: "on-first-retry",

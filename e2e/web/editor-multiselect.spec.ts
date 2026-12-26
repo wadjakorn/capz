@@ -16,7 +16,8 @@ type KNode = {
   getLayer(): { name(): string } | null;
 };
 
-/** Shapes-tool rects (default stroke #ef4444), in draw order. */
+/** Shapes-tool rects (default stroke #ef4444), in draw order. Positions are raw
+ *  floats: rounding them first makes equal moves differ by 1px. */
 function rects(page: Page) {
   return page.evaluate(() => {
     const stage = (window as unknown as { __capzStage?: { find(s: string): KNode[] } }).__capzStage;
@@ -24,7 +25,7 @@ function rects(page: Page) {
     return stage
       .find("Rect")
       .filter((n) => n.stroke?.() === "#ef4444" && n.getLayer()?.name() !== "screen-chrome")
-      .map((n) => ({ x: Math.round(n.x()), y: Math.round(n.y()), dashed: (n.dash() ?? []).length > 0 }));
+      .map((n) => ({ x: n.x(), y: n.y(), dashed: (n.dash() ?? []).length > 0 }));
   });
 }
 
@@ -69,8 +70,8 @@ test("marquee selects only fully covered shapes; group drag + one undo", async (
   const dy = after[0].y - before[0].y;
   expect(dx).toBeGreaterThan(10);
   expect(dy).toBeGreaterThan(10);
-  expect(after[1].x - before[1].x).toBe(dx);
-  expect(after[1].y - before[1].y).toBe(dy);
+  expect(after[1].x - before[1].x).toBeCloseTo(dx, 6);
+  expect(after[1].y - before[1].y).toBeCloseTo(dy, 6);
   expect(after[2]).toEqual(before[2]);
 
   await page.keyboard.press("Control+z");
@@ -137,8 +138,8 @@ test("Delete removes the whole selection; arrows nudge it", async ({ page }) => 
 
   await page.keyboard.press("Shift+ArrowRight");
   const nudged = await rects(page);
-  expect(nudged[0].x - before[0].x).toBe(10);
-  expect(nudged[1].x - before[1].x).toBe(10);
+  expect(nudged[0].x - before[0].x).toBeCloseTo(10, 6);
+  expect(nudged[1].x - before[1].x).toBeCloseTo(10, 6);
   expect(nudged[2]).toEqual(before[2]);
 
   await page.keyboard.press("Delete");
