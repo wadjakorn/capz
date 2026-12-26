@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures/test";
 import type { Page } from "@playwright/test";
+import { loadImage } from "../visual/helpers";
 
 // Desktop mouse regression coverage for the pointer-namespace conversion.
 //
@@ -7,34 +8,6 @@ import type { Page } from "@playwright/test";
 // button on the canvas, so it could not have caught a break in the handlers
 // this branch moved from `onMouseDown`/`onDblClick` to the pointer namespace.
 // These tests drive a real mouse against the real Konva stage.
-
-async function loadImage(page: Page) {
-  await page.goto("/paste");
-  await page.waitForLoadState("networkidle");
-  // A large image so the rendered stage is big enough to drag inside.
-  await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#3355ff";
-    ctx.fillRect(0, 0, 800, 600);
-    const blob: Blob = await new Promise((r) =>
-      canvas.toBlob((b) => r(b!), "image/png"),
-    );
-    const file = new File([blob], "shot.png", { type: "image/png" });
-    const dt = new DataTransfer();
-    dt.items.add(file);
-    window.dispatchEvent(
-      new ClipboardEvent("paste", {
-        clipboardData: dt,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
-  });
-  await expect(page.locator("canvas").first()).toBeVisible();
-}
 
 function stageBox(page: Page) {
   return page.locator("canvas").first().boundingBox();

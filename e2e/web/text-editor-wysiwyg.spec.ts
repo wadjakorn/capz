@@ -1,35 +1,10 @@
 import { test, expect } from "../fixtures/test";
 import type { Page } from "@playwright/test";
+import { loadImage } from "../visual/helpers";
 
 // CP-0065: the on-canvas text editor sits exactly where the committed text
 // renders — its box equals the committed Konva node's client rect (±2 px) at
 // zoom 1 and at a non-1 zoom, and the node is hidden while being re-edited.
-
-async function loadImage(page: Page) {
-  await page.goto("/paste");
-  await page.waitForLoadState("networkidle");
-  await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#3355ff";
-    ctx.fillRect(0, 0, 800, 600);
-    const blob: Blob = await new Promise((r) =>
-      canvas.toBlob((b) => r(b!), "image/png"),
-    );
-    const dt = new DataTransfer();
-    dt.items.add(new File([blob], "shot.png", { type: "image/png" }));
-    window.dispatchEvent(
-      new ClipboardEvent("paste", {
-        clipboardData: dt,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
-  });
-  await expect(page.locator("canvas").first()).toBeVisible();
-}
 
 type Rect = { x: number; y: number; width: number; height: number };
 

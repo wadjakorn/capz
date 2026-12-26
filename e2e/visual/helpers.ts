@@ -50,7 +50,7 @@ export async function loadImage(page: Page, fill = "#3355ff", right?: string, st
 /** Wait out the reveal animation (WorkspaceSwapOverlay scales the canvas from
  *  1.015): until it ends, boundingBox() and pointer coordinates are off. The
  *  overlay keeps an animation on the canvas wrapper from hide through reveal. */
-async function canvasSettled(page: Page) {
+export async function canvasSettled(page: Page) {
   await page.waitForFunction(() => {
     let el: Element | null = document.querySelector("canvas");
     if (!el) return false;

@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures/test";
 import { selectShapesTool } from "./gestures";
+import { canvasSettled } from "../visual/helpers";
 
 test("one-finger drag with the rect tool creates a shape", async ({ page }) => {
   await page.goto("/paste");
@@ -34,6 +35,7 @@ test("one-finger drag with the rect tool creates a shape", async ({ page }) => {
     window.dispatchEvent(ev);
   });
   await expect(page.locator("canvas").first()).toBeVisible();
+  await canvasSettled(page);
 
   // The Shapes tool button (id "rect") defaults to the rectangle variant;
   // there is no separate "Rect"/"Rectangle" labeled button in the toolbar.
