@@ -34,13 +34,17 @@ downloaded browser.
 Drives the packaged app via `tauri-driver` (WebDriver). Requires:
 
 - `cargo install tauri-driver --locked`
-- Linux: `apt install webkit2gtk-driver xvfb`
-- macOS: experimental; WKWebView automation entitlement in a separate `tauri.test.conf.json` (TODO)
+- Linux: `apt install webkit2gtk-driver xvfb dbus`
+- macOS: not supported (`tauri-driver` has no WKWebView driver)
 
 ```bash
-pnpm tauri build --debug
-pnpm test:e2e:tauri
+pnpm tauri build --debug --no-bundle
+dbus-run-session -- xvfb-run --auto-servernum pnpm test:e2e:tauri
 ```
+
+It has its own config ([tauri/playwright.config.ts](tauri/playwright.config.ts)) and a small
+WebDriver client ([tauri/webdriver.ts](tauri/webdriver.ts)). Each test gets a fresh XDG home.
+Missing prerequisites fail the run; it never skips itself.
 
 ## Adding mocks
 
