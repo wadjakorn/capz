@@ -53,6 +53,7 @@ export const defaultHandlers: InvokeHandlers = {
 
   // windows.rs
   show_onboarding_window: () => null,
+  take_pending_onboarding: () => false,
 
   // tauri-plugin-store — load returns a resource id (rid), other ops keyed by it.
   "plugin:store|load": () => 1,

@@ -463,8 +463,14 @@ export default function EditorPage() {
       const stop = await listen("editor:show-onboarding", () => {
         setView("onboarding");
       });
-      if (cancelled) stop();
-      else unlisten = stop;
+      if (cancelled) {
+        stop();
+        return;
+      }
+      unlisten = stop;
+      // First launch asks for onboarding before this page can hear the event.
+      const { invoke } = await import("@tauri-apps/api/core");
+      if (await invoke<boolean>("take_pending_onboarding")) setView("onboarding");
     })();
     return () => {
       cancelled = true;

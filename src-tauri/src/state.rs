@@ -114,6 +114,10 @@ pub struct AppState {
     /// ring, both toolbar buttons) re-writes it, a cancelled layer capture
     /// cannot leak into the next replace capture.
     pending_layer: AtomicBool,
+    /// Onboarding was requested while the editor window was still being
+    /// created. Its page isn't listening yet, so an event would be lost; the
+    /// page collects this on mount via `take_pending_onboarding` instead.
+    pending_onboarding: AtomicBool,
 }
 
 impl AppState {
@@ -136,6 +140,15 @@ impl AppState {
     /// dispatch can only ever produce one layer image.
     pub fn take_pending_layer(&self) -> bool {
         self.pending_layer.swap(false, Ordering::SeqCst)
+    }
+
+    pub fn set_pending_onboarding(&self) {
+        self.pending_onboarding.store(true, Ordering::SeqCst);
+    }
+
+    /// Read-and-clear, so a later reload of the editor page doesn't reopen it.
+    pub fn take_pending_onboarding(&self) -> bool {
+        self.pending_onboarding.swap(false, Ordering::SeqCst)
     }
 
     pub fn current(&self) -> Option<PathBuf> {

@@ -10,8 +10,15 @@ use crate::services::monitor_service;
 
 /// Open the editor window and switch its inner view to the onboarding flow.
 /// Onboarding no longer has its own window — it lives inside the editor.
+///
+/// A new window's page can't hear the event yet (first launch), so the request
+/// is left in `AppState` for the page to collect once it has mounted.
 pub fn show_onboarding<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
     use tauri::Emitter;
+    if app.get_webview_window("editor").is_none() {
+        app.state::<crate::state::AppState>().set_pending_onboarding();
+        return show_editor(app);
+    }
     show_editor(app)?;
     if let Err(e) = app.emit_to("editor", "editor:show-onboarding", ()) {
         log::warn!("emit editor:show-onboarding: {e}");
