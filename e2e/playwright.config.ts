@@ -58,11 +58,5 @@ export default defineConfig({
       testMatch: /visual\/.*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], ...channelOverride },
     },
-    {
-      name: "tauri",
-      testMatch: /tauri\/.*\.spec\.ts/,
-      // Tier 2: separate runner sets up tauri-driver; skipped unless explicitly invoked.
-      use: {},
-    },
   ],
 });
