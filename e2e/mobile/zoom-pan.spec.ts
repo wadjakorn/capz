@@ -5,6 +5,7 @@ import {
   selectShapesTool,
   twoFingerDrag,
 } from "./gestures";
+import { canvasSettled } from "../visual/helpers";
 
 async function loadImage(page: import("@playwright/test").Page) {
   await page.goto("/paste");
@@ -38,6 +39,7 @@ async function loadImage(page: import("@playwright/test").Page) {
     window.dispatchEvent(ev);
   });
   await expect(page.locator("canvas").first()).toBeVisible();
+  await canvasSettled(page);
 }
 
 /** The zoom percentage the toolbar reports, e.g. "125%" → 125. */

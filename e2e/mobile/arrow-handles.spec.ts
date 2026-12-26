@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures/test";
 import type { Page } from "@playwright/test";
+import { loadImage } from "../visual/helpers";
 import { selectArrowTool, oneFingerDrag } from "./gestures";
 
 // Arrows do not use a Konva Transformer — they carry their own Circle handles
@@ -7,33 +8,6 @@ import { selectArrowTool, oneFingerDrag } from "./gestures";
 // never reached them and they stayed a 12px target that a fingertip could not
 // hit. These tests press the head handle with a finger and assert the endpoint
 // actually moved.
-
-async function loadImage(page: Page) {
-  await page.goto("/paste");
-  await page.waitForLoadState("networkidle");
-  await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#3355ff";
-    ctx.fillRect(0, 0, 800, 600);
-    const blob: Blob = await new Promise((r) =>
-      canvas.toBlob((b) => r(b!), "image/png"),
-    );
-    const file = new File([blob], "shot.png", { type: "image/png" });
-    const dt = new DataTransfer();
-    dt.items.add(file);
-    window.dispatchEvent(
-      new ClipboardEvent("paste", {
-        clipboardData: dt,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
-  });
-  await expect(page.locator("canvas").first()).toBeVisible();
-}
 
 /** The arrow's head endpoint, read off the live Konva stage in image coords. */
 function arrowHead(page: Page) {

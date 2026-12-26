@@ -1,29 +1,10 @@
 import { test, expect } from "../fixtures/test";
 import type { Page } from "@playwright/test";
+import { loadImage } from "../visual/helpers";
 
 // CP-0076: the Shapes tool's rect / ellipse / line draw solid, dashed or dotted.
 // Asserts on the live Konva nodes (window.__capzStage under NEXT_PUBLIC_TEST=1),
 // so it checks what is actually rendered and exported, not just the panel state.
-
-async function loadImage(page: Page) {
-  await page.goto("/paste");
-  await page.waitForLoadState("networkidle");
-  await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, 800, 600);
-    const blob: Blob = await new Promise((r) => canvas.toBlob((b) => r(b!), "image/png"));
-    const dt = new DataTransfer();
-    dt.items.add(new File([blob], "shot.png", { type: "image/png" }));
-    window.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }),
-    );
-  });
-  await expect(page.locator("canvas").first()).toBeVisible();
-}
 
 async function mouseDrag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
   await page.mouse.move(from.x, from.y);
@@ -69,7 +50,7 @@ async function pick(page: Page, name: string) {
 }
 
 test("Shapes draw solid, dashed and dotted rect / circle / line", async ({ page }) => {
-  await loadImage(page);
+  await loadImage(page, "#ffffff");
   const box = (await page.locator("canvas").first().boundingBox())!;
   const at = (x: number, y: number) => ({ x: box.x + x, y: box.y + y });
 
@@ -98,7 +79,7 @@ test("Shapes draw solid, dashed and dotted rect / circle / line", async ({ page 
 });
 
 test("a selected shape's line style can be changed and undone", async ({ page }) => {
-  await loadImage(page);
+  await loadImage(page, "#ffffff");
   const box = (await page.locator("canvas").first().boundingBox())!;
 
   await pick(page, "Shapes");

@@ -1,30 +1,11 @@
 import { test, expect } from "../fixtures/test";
 import type { Page } from "@playwright/test";
+import { loadImage } from "../visual/helpers";
 
 // CP-0095: a rect / ellipse can dim the image around it (spotlight). Reads
 // rendered pixels off the live Konva stage (window.__capzStage under
 // NEXT_PUBLIC_TEST=1), so it checks what is drawn and exported — including
 // that the padded backdrop is never dimmed.
-
-async function loadImage(page: Page) {
-  await page.goto("/paste");
-  await page.waitForLoadState("networkidle");
-  await page.evaluate(async () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 800;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, 800, 600);
-    const blob: Blob = await new Promise((r) => canvas.toBlob((b) => r(b!), "image/png"));
-    const dt = new DataTransfer();
-    dt.items.add(new File([blob], "shot.png", { type: "image/png" }));
-    window.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData: dt, bubbles: true, cancelable: true }),
-    );
-  });
-  await expect(page.locator("canvas").first()).toBeVisible();
-}
 
 async function mouseDrag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
   await page.mouse.move(from.x, from.y);
@@ -74,7 +55,7 @@ async function pick(page: Page, name: string) {
 const DIM_TOGGLE = "Dim everything around this shape";
 
 test("a dimmed rect darkens the image around it, by level, and undoes", async ({ page }) => {
-  await loadImage(page);
+  await loadImage(page, "#ffffff");
   const canvas = (await page.locator("canvas").first().boundingBox())!;
   const img = (await imageBox(page))!;
   // Spotlight in the middle third of the image.
@@ -111,7 +92,7 @@ test("a dimmed rect darkens the image around it, by level, and undoes", async ({
 });
 
 test("the padded backdrop is never dimmed", async ({ page }) => {
-  await loadImage(page);
+  await loadImage(page, "#ffffff");
   await page.getByRole("button", { name: "Show backdrop" }).click();
   await expect.poll(async () => (await imageBox(page))?.x).toBeGreaterThan(20);
 
