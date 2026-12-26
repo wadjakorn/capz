@@ -86,27 +86,41 @@ test("a click on empty canvas after a marquee deselects", async ({ page }) => {
   await expect.poll(() => outlines(page)).toBe(0);
 });
 
-test("Ctrl-click toggles membership; a plain click selects just one", async ({ page }) => {
+async function togglesMembership(page: Page, mod: "Control" | "Meta") {
   const at = await setup(page);
   await page.mouse.click(at(80, 70).x, at(80, 70).y);
-  await page.keyboard.down("Control");
+  await page.keyboard.down(mod);
   await page.mouse.click(at(320, 70).x, at(320, 70).y);
-  await page.keyboard.up("Control");
+  await page.keyboard.up(mod);
   await expect.poll(() => outlines(page)).toBe(2);
 
-  await page.keyboard.down("Control");
+  await page.keyboard.down(mod);
   await page.mouse.click(at(200, 70).x, at(200, 70).y);
-  await page.keyboard.up("Control");
+  await page.keyboard.up(mod);
   await expect.poll(() => outlines(page)).toBe(3);
 
-  await page.keyboard.down("Control");
+  await page.keyboard.down(mod);
   await page.mouse.click(at(80, 70).x, at(80, 70).y);
-  await page.keyboard.up("Control");
+  await page.keyboard.up(mod);
   await expect.poll(() => outlines(page)).toBe(2);
 
   // Plain click on a member collapses the selection to it.
   await page.mouse.click(at(200, 70).x, at(200, 70).y);
   await expect.poll(() => outlines(page)).toBe(0);
+}
+
+test("Ctrl-click toggles membership; a plain click selects just one", async ({ page }) => {
+  // Chromium on macOS turns Ctrl+click into a right-click (contextmenu), so this
+  // Windows gesture can't be produced there. The Cmd-click test runs everywhere.
+  test.skip(process.platform === "darwin", "Ctrl+click is a right-click on macOS");
+  await togglesMembership(page, "Control");
+});
+
+test("Cmd-click toggles membership in a Mac browser", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "userAgentData", { value: { platform: "macOS" } });
+  });
+  await togglesMembership(page, "Meta");
 });
 
 test("same-type selection restyles together in one undo step", async ({ page }) => {
