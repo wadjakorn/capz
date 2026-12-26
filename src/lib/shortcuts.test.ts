@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import {
+  currentPlatform,
   eventToAccelerator,
   validateAccelerator,
   isOsOwned,
@@ -102,5 +103,20 @@ describe("isOsOwned", () => {
   });
   it("uses the macOS set on mac", () => {
     expect(isOsOwned("CmdOrCtrl+Space", "mac")).toBe(true);
+  });
+});
+
+describe("currentPlatform", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    // Chromium reports "macOS" here; WKWebView has no userAgentData at all.
+    [{ userAgentData: { platform: "macOS" }, platform: "MacIntel" }, "mac"],
+    [{ platform: "MacIntel" }, "mac"],
+    [{ userAgentData: { platform: "Windows" }, platform: "Win32" }, "win"],
+    [{ platform: "Win32" }, "win"],
+  ])("%j → %s", (nav, expected) => {
+    vi.stubGlobal("navigator", nav);
+    expect(currentPlatform()).toBe(expected);
   });
 });

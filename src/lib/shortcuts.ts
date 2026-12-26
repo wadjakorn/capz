@@ -6,10 +6,11 @@ export function currentPlatform(): Platform {
   if (typeof navigator === "undefined") return "win";
   // `navigator.platform` is deprecated; prefer `userAgentData.platform` where
   // the engine exposes it, falling back for those that don't.
+  // Case-insensitive: Chromium says "macOS", navigator.platform "MacIntel".
   const uaPlatform = (
     navigator as Navigator & { userAgentData?: { platform?: string } }
   ).userAgentData?.platform;
-  return /Mac|iPhone|iPad/.test(uaPlatform || navigator.platform || "")
+  return /Mac|iPhone|iPad/i.test(uaPlatform || navigator.platform || "")
     ? "mac"
     : "win";
 }
