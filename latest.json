@@ -1,35 +1,35 @@
 {
-  "version": "0.23.1",
+  "version": "0.24.0",
   "notes": "",
-  "pub_date": "2026-11-27T02:14:48.258Z",
+  "pub_date": "2026-12-26T11:47:34.089Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0xSNm1yUnRabjdiRlpmQzF3bi9IUDlaMjg0SFBLakNlU3p2U09MMmxhalVRR1hTMFJqRVp0eFlkS09udnN3aUNkTWdTWUFCaW9abC9oUmt0M2dvcFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NDU1CWZpbGU6Y2Fwel8wLjIzLjFfeDY0X2VuLVVTLm1zaQl2ZXJzaW9uOjAuMjMuMQo4ckVqM1QyZXllV05iQUhwYXRYZUVreTJRck13ejBHUlE2L1NNbzY3R1Z3ODdadFY2SkxMRWt0VkhFZkNRWncyRzRTbnozNWM5bm1ZYnNFYjJwRTVCQT09Cg==",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_0.23.1_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0dRTzFab3gyVFU0Z2gvMnhzSzJxeXkyZkFHeUQ1Z1RVUzhDSlhCUm94N25SMTIrRFEzSjh5R0NyQjNXWWU5N3VhNTZzVHNDTit3cVAyK0JXTWFhbkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg0OTI3CWZpbGU6Y2Fwel8wLjI0LjBfeDY0X2VuLVVTLm1zaQl2ZXJzaW9uOjAuMjQuMAo5MGJIRVZCazI4RmVBcDU5bjBoMWJ6dGM1Z3F6WWcxdUx4b21NMk9ab3ZOODh5ei8xRFQ2dFV0V001OVlSSEZzQnd3QzE2Sm8ycy94R1BXaXdKS3dCdz09Cg==",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_0.24.0_x64_en-US.msi"
     },
     "windows-x86_64-msi": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0xSNm1yUnRabjdiRlpmQzF3bi9IUDlaMjg0SFBLakNlU3p2U09MMmxhalVRR1hTMFJqRVp0eFlkS09udnN3aUNkTWdTWUFCaW9abC9oUmt0M2dvcFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NDU1CWZpbGU6Y2Fwel8wLjIzLjFfeDY0X2VuLVVTLm1zaQl2ZXJzaW9uOjAuMjMuMQo4ckVqM1QyZXllV05iQUhwYXRYZUVreTJRck13ejBHUlE2L1NNbzY3R1Z3ODdadFY2SkxMRWt0VkhFZkNRWncyRzRTbnozNWM5bm1ZYnNFYjJwRTVCQT09Cg==",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_0.23.1_x64_en-US.msi"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0dRTzFab3gyVFU0Z2gvMnhzSzJxeXkyZkFHeUQ1Z1RVUzhDSlhCUm94N25SMTIrRFEzSjh5R0NyQjNXWWU5N3VhNTZzVHNDTit3cVAyK0JXTWFhbkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg0OTI3CWZpbGU6Y2Fwel8wLjI0LjBfeDY0X2VuLVVTLm1zaQl2ZXJzaW9uOjAuMjQuMAo5MGJIRVZCazI4RmVBcDU5bjBoMWJ6dGM1Z3F6WWcxdUx4b21NMk9ab3ZOODh5ei8xRFQ2dFV0V001OVlSSEZzQnd3QzE2Sm8ycy94R1BXaXdKS3dCdz09Cg==",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_0.24.0_x64_en-US.msi"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0VyendiYStOV3JmQjQrUWtEaWFLUDBjT0thRVJ2d1dwMzdhQ28wa3c2cEFkcEpnbytUbnNSMW5XSU9xRE90MWVmODFrUG04Nkt5TnFvd0JMTDBzckFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NDU1CWZpbGU6Y2Fwel8wLjIzLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMjMuMQorVWhVTTN3eURFM1Y3Si82LzhBaWUyTktUZlR4ak9RODZZRDhtci96WnJTWkJyN0d1S0tROFJSbkVUOTRGZ2NKUjBJUXhSTUlTb2tJQnloVFd3cWlBQT09Cg==",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_0.23.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a01JM3BUWkkxcGIrU2VYWkJWb0JIdDNUV09remdGU29ic0pydUhlOWVPSDZ6RHVRQjBOcHBDdDJaejMxcE1PMVAvZ3lGWTNDaWc5dlNpNmhMQUJVZlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg0OTI3CWZpbGU6Y2Fwel8wLjI0LjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMjQuMAo3UUJIRTAwOHBXeW41UnYvbGU3N2FPUkQ3TGV4K1o3MW9URWR3THZEWG94ZEZuVkhPV0ZFTWZVcDhqRkhXOVVkeVB4WWFDbklYTEpuYWhLaXJaSUxDZz09Cg==",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_0.24.0_x64-setup.exe"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a01yVFp0VVluWUoydWtMQjJDMW5nbmNGaVBXMStXaEVaZVJNL1pDVE1vMlpxdXJrRTQxS1cwUit0dlJYSHlSMFQ5NkVVTTVCUVBlN1NGMXFrbzFZZmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NDg3CWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yMy4xCjBVU040dGlEMEhiYzhkZGsxazVKTDRiOXFKVGpWZUJjdzgxV0wxdWN5WFZ3QWJBK3FLM3h0MG9iZ3kzMm9DMVREM0hzbHJtNzkyYUw3WTJZZk5XTUJRPT0K",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_x64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a05BYzhibUJqNGZFakJBWWhXOTU5T2pySit2b3ZTWTlyVk9RNmsxNTJRRkdRRXQ3Z2RneGtMMG1xN3M1UEYzWjFXNlBuWldyTmlGWElzRkdWN1Y1ZlFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg1NTc3CWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yNC4wCmhXSGlBNFNiMEhpSW13UlEvcllRMmlSSzdNUzZiNDM0c1FXOUkwcXJLKytnbis2djk5U29WOFVJQzIvM0cxUDJ0L1pFVUtXZkhnaXVjZzZIdzNlMURRPT0K",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_x64.app.tar.gz"
     },
     "darwin-x86_64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a01yVFp0VVluWUoydWtMQjJDMW5nbmNGaVBXMStXaEVaZVJNL1pDVE1vMlpxdXJrRTQxS1cwUit0dlJYSHlSMFQ5NkVVTTVCUVBlN1NGMXFrbzFZZmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NDg3CWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yMy4xCjBVU040dGlEMEhiYzhkZGsxazVKTDRiOXFKVGpWZUJjdzgxV0wxdWN5WFZ3QWJBK3FLM3h0MG9iZ3kzMm9DMVREM0hzbHJtNzkyYUw3WTJZZk5XTUJRPT0K",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_x64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a05BYzhibUJqNGZFakJBWWhXOTU5T2pySit2b3ZTWTlyVk9RNmsxNTJRRkdRRXQ3Z2RneGtMMG1xN3M1UEYzWjFXNlBuWldyTmlGWElzRkdWN1Y1ZlFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg1NTc3CWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yNC4wCmhXSGlBNFNiMEhpSW13UlEvcllRMmlSSzdNUzZiNDM0c1FXOUkwcXJLKytnbis2djk5U29WOFVJQzIvM0cxUDJ0L1pFVUtXZkhnaXVjZzZIdzNlMURRPT0K",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_x64.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0RVTWlIMDUzMkE1S2JqZkJSaGpDa0ZmVEN1RVpiOVgvclJQbVdIZnIrSVB1L0NoTTNxU1hQSytlcmRCcytiRW5oTnJncW1wcWRBNlVlR2FqdUxyUHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NjgyCWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yMy4xCit0b3JwT2VqdUdyUXByS0Q2a1I5TlJyMnR5Z1VLOGh0RmtQSk5CNk9WNGV4eVZuSVRMUEVSZXcvQWl5bU44amJPN2ZTR3dteWFhMVN2N05SVlh1bENnPT0K",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0ZyL1c5TTllQjU3S2lWaWxBN3lRS2dpUnlOWkdCQUwrY2IwZ3RwQnk5L3Q5MGY1cmZzZE1SaU4wMHR2a2h2cEkzc3RsSHhOQktieDROWDRGbmVJbFFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg1NjQ1CWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yNC4wCklkZHNQbmNhVTVKek5ETEpEcEhyZVlMVXZXV1JXNS9VdlZpRlIxaW85d0p4N1JtVE5nZ3hJa01aZVRJMU1HaEsxSVBJNXBNR2VLby9kcnZJMEx6UUNBPT0K",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_aarch64.app.tar.gz"
     },
     "darwin-aarch64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0RVTWlIMDUzMkE1S2JqZkJSaGpDa0ZmVEN1RVpiOVgvclJQbVdIZnIrSVB1L0NoTTNxU1hQSytlcmRCcytiRW5oTnJncW1wcWRBNlVlR2FqdUxyUHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1NjgyCWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yMy4xCit0b3JwT2VqdUdyUXByS0Q2a1I5TlJyMnR5Z1VLOGh0RmtQSk5CNk9WNGV4eVZuSVRMUEVSZXcvQWl5bU44amJPN2ZTR3dteWFhMVN2N05SVlh1bENnPT0K",
-      "url": "https://github.com/wadjakorn/capz/releases/download/v0.23.1/capz_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTT1Mvb0lsYjA3a0ZyL1c5TTllQjU3S2lWaWxBN3lRS2dpUnlOWkdCQUwrY2IwZ3RwQnk5L3Q5MGY1cmZzZE1SaU4wMHR2a2h2cEkzc3RsSHhOQktieDROWDRGbmVJbFFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg1NjQ1CWZpbGU6Y2Fwei5hcHAudGFyLmd6CXZlcnNpb246MC4yNC4wCklkZHNQbmNhVTVKek5ETEpEcEhyZVlMVXZXV1JXNS9VdlZpRlIxaW85d0p4N1JtVE5nZ3hJa01aZVRJMU1HaEsxSVBJNXBNR2VLby9kcnZJMEx6UUNBPT0K",
+      "url": "https://github.com/wadjakorn/capz/releases/download/v0.24.0/capz_aarch64.app.tar.gz"
     }
   }
 }
